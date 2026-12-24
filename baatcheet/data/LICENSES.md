@@ -8,7 +8,9 @@ Every source used to build `Data/lexicon/` and `Data/emoji/`, with what was read
 |---|---|---|
 | `words-en.tsv` | CC BY-SA 4.0 | Counts come partly from FrequencyWords (CC BY-SA 4.0); word forms from AOSP (Apache 2.0); counts also from Tatoeba (CC BY 2.0 FR) and Common Voice (CC0). |
 | `bigrams-en.tsv` | CC BY 2.0 FR | Counted from Tatoeba (CC BY 2.0 FR) and Common Voice (CC0), filtered to words of `words-en.tsv`. Treat as CC BY-SA 4.0 if in doubt. |
-| `words-hi.tsv`, `bigrams-hi.tsv` | CC BY-SA 4.0 | Spellings and their weights come from Dakshina (CC BY-SA 4.0); Hindi counts partly from FrequencyWords (CC BY-SA 4.0). |
+| `words-hi.tsv`, `bigrams-hi.tsv` | CC BY-SA 4.0 | Spellings and their weights come from Dakshina (CC BY-SA 4.0); Hindi counts partly from FrequencyWords (CC BY-SA 4.0). The shares of spellings Hindi and Urdu share (`manual-hi.tsv`'s floors, `docs/DATA.md` › Spelling floors) are counted in the UCI Roman Urdu Data Set and RUSAD (CC BY 4.0) and RUHSOLD (MIT), the sets of the Roman Urdu section below. |
+| `trigrams-en.tsv` | CC BY 2.0 FR | Counted from Tatoeba (CC BY 2.0 FR) and Common Voice (CC0), smoothed against `bigrams-en.tsv`. Treat as CC BY-SA 4.0 if in doubt. |
+| `trigrams-hi.tsv` | CC BY-SA 4.0 | Counted from Tatoeba (CC BY 2.0 FR), Common Voice (CC0), Dakshina's romanised sentences (CC BY-SA 4.0) and Hinglish-TOP's human queries (Apache 2.0); spellings read through Dakshina's lexicons and `words-hi.tsv`. |
 | `blocklist-en.txt` | Apache 2.0 | AOSP "possibly offensive" flags plus Dono's own lists. |
 | `blocklist-hi.txt`, `domains.txt`, `manual-en.tsv`, `manual-hi.tsv` | Dono's own | Written by hand for Dono. |
 | `emoji.tsv`, `skin-tones.tsv` | Unicode License v3 | From emoji-test.txt and CLDR, plus Dono's own Hinglish keywords. |
@@ -27,7 +29,7 @@ Every source used to build `Data/lexicon/` and `Data/emoji/`, with what was read
 | IndicCorp v2 (AI4Bharat) | `huggingface.co/datasets/ai4bharat/IndicCorpV2`, revision `2d7285e6`, four 90 MB slices of `data/hi-1.txt`, `hi-2.txt`, `hi-3.txt` | `github.com/AI4Bharat/IndicBERT` README "LICENSE": "All the datasets created as part of this work will be released under a CC-0 license." The Hugging Face card has no licence field. | Hindi news text, streamed, never stored | Word and pair counts only. |
 | Dakshina (Google Research) | `storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar` (v1.0, 27 May 2020); only `hi/lexicons/*` and two `hi/romanized/*` files, fetched by byte range | README "License": "The dataset is licensed under CC BY-SA 4.0." | Human romanisations of Hindi words with attestation counts; 10,000 romanised sentences | Spellings lowercased and weighted; misaligned tokens dropped; sentence capitals used to spot names. |
 | Aksharantar (AI4Bharat) | `huggingface.co/datasets/ai4bharat/Aksharantar`, revision `e418c1fc`, `hin.zip` | Dataset card "Licensing Information": manually collected data CC BY; mined data (Samanantar, IndicCorp) CC0; existing sources CC0. | Rows with source `IndicCorp` (mined, CC0, score ≥ −0.35) and `AK-Freq` (manual, CC BY 4.0) as spelling evidence; `Wikidata` and `Samanantar` rows only as a signal that a word is a name | Rows from `Existing` were not used, because the card does not say which third-party sets they come from. `Dakshina` rows were not used again. |
-| Hinglish-TOP (Google Research) | `github.com/google-research-datasets/Hinglish-TOP-Dataset`, commit `fdd3998a`, `Dataset/Human Annotated Data/*.tsv` | `LICENSE.md` is the Apache License 2.0; the GitHub repository licence is Apache 2.0. | Human-written code-mixed queries | Romanised token and pair counts; the synthetic part was not used. |
+| Hinglish-TOP (Google Research) | `github.com/google-research-datasets/Hinglish-TOP-Dataset`, commit `fdd3998a`, `Dataset/Human Annotated Data/*.tsv` | `LICENSE.md` is the Apache License 2.0; the GitHub repository licence is Apache 2.0. | Human-written code-mixed queries | Romanised token and pair counts; the synthetic part was not used. Also the native words after an English word, counted by `switch.py` into Dono's `SwitchRow` (L22). |
 | Unicode emoji-test.txt | `www.unicode.org/Public/18.0.0/emoji/emoji-test.txt` (Emoji 18.0, 30 April 2026) | Unicode License v3, read at `www.unicode.org/license.txt`. | Fully-qualified emoji, groups, subgroups, names, E versions | Toned forms moved to `skin-tones.tsv`. |
 | Unicode CLDR annotations | `github.com/unicode-org/cldr`, tag `release-49`, `common/annotations` and `common/annotationsDerived` for `en`, `en_001`, `en_IN`, `hi_Latn` | File headers: "SPDX-License-Identifier: Unicode-3.0"; Unicode License v3 as above. | English and Hinglish keywords | `↑↑↑` resolved through hi_Latn → en_IN → en_001 → en; flag names added as keywords; Dono's own Hinglish keywords added. |
 | Unicode Emoji Frequency | `home.unicode.org/emoji/emoji-frequency/` (2019 ranking) | Unicode terms of use; only the order of the first 30 emoji was used, which is a fact, not copied text. | Ranking | Used to order `default-frequent.txt`. |
@@ -39,6 +41,7 @@ All licences below were read on the source's own page on 5 December 2026 (L2, `d
 | File | Licence | Why |
 |---|---|---|
 | `words-ur.tsv`, `bigrams-ur.tsv` | CC BY-SA 4.0 | Spellings from Dakshina (CC BY-SA 4.0) and counts partly from FrequencyWords (CC BY-SA 4.0); also the UCI sets (CC BY 4.0), RUHSOLD (MIT), Aksharantar and IndicCorp (CC0, CC BY 4.0), Tatoeba (CC BY 2.0 FR), Common Voice (CC0). |
+| `trigrams-ur.tsv` | CC BY-SA 4.0 | Counted from Tatoeba (CC BY 2.0 FR), Common Voice (CC0), the UCI Roman Urdu Data Set and RUSAD (CC BY 4.0), RUHSOLD (MIT) and Dakshina (CC BY-SA 4.0), held-out rows aside; spellings read through Dakshina's lexicons and `words-ur.tsv`. |
 | `blocklist-ur.txt`, `manual-ur.tsv`, `tools/lexicon/emoji-keywords-ur.tsv` | Dono's own | Written by hand. |
 
 | Source | URL and version | Licence, and where it was read | What was taken | How it was changed |
@@ -81,6 +84,7 @@ Show these on the app's acknowledgements screen:
 - IndicCorp v2 and Aksharantar by AI4Bharat, CC0 and CC BY 4.0.
 - Dakshina dataset by Google Research, CC BY-SA 4.0.
 - Hinglish-TOP dataset by Google Research, Apache License 2.0.
+- The Roman Urdu Data Set by Zareen Sharf and RUSAD by Khawar Mehmood, Daryl Essam and Muhammad Kamran Malik (UCI Machine Learning Repository, CC BY 4.0); RUHSOLD by Hammad Rizwan, Muhammad Haroon Shakeel and Asim Karim (MIT License, with its text): the shares of the Hindi spellings that Urdu shares.
 - Emoji data from the Unicode Consortium (emoji-test.txt and CLDR), © 1991–2026 Unicode, Inc., Unicode License v3.
 - Dono's English and Hinglish dictionaries are derived from these sources and are shared under CC BY-SA 4.0.
 
